@@ -70,7 +70,7 @@
     "step": {
       "init": {
         "title": "Opciones de HDlivecam",
-        "description": "El servidor RTSP da el directo a Frigate, go2rtc, VLC... en rtsp://<IP de Home Assistant>:<puerto>/cam. A la cámara sólo se le pide vídeo mientras alguien lo está viendo.",
+        "description": "El servidor RTSP da el directo a Frigate, go2rtc, VLC... en {url} (con usuario:contraseña@ si los pones). A la cámara sólo se le pide vídeo mientras alguien lo está viendo.",
         "data": {
           "scan_minutes": "Leer la cámara cada",
           "rtsp_enabled": "Servidor RTSP",

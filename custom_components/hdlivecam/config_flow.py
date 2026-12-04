@@ -42,7 +42,7 @@ from .const import (
     DOMAIN,
     LIVE_STREAMS,
 )
-from .coordinator import async_local_networks
+from .coordinator import async_local_networks, async_rtsp_url
 from .hemeng import Announce, AuthError, CameraError, CameraNotFound, Credentials, Session, probe, sweep
 from .hemeng.protocol import CFG_DEVICE
 
@@ -305,4 +305,7 @@ class HDLiveCamOptionsFlow(OptionsFlow):
                 ),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
+        url = await async_rtsp_url(self.hass, int(options.get(CONF_RTSP_PORT, DEFAULT_RTSP_PORT)))
+        return self.async_show_form(
+            step_id="init", data_schema=schema, errors=errors, description_placeholders={"url": url}
+        )

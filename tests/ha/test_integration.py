@@ -214,6 +214,7 @@ async def test_options_and_unload(hass: HomeAssistant, fakes) -> None:
     entry = hass.config_entries.async_entries(DOMAIN)[0]
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] is FlowResultType.FORM
+    assert result["description_placeholders"] == {"url": f"rtsp://10.10.10.10:{entry.options['rtsp_port']}/cam"}
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
         {"scan_minutes": 10, "rtsp_enabled": True, "rtsp_port": 8600, "rtsp_username": "u", "rtsp_password": "", "live_stream": "sub"},

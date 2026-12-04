@@ -68,6 +68,19 @@ async def async_local_networks(hass: HomeAssistant) -> list[ipaddress.IPv4Networ
     return networks_around(pairs) or None
 
 
+async def async_rtsp_url(hass: HomeAssistant, port: int) -> str:
+    """Address of the RTSP server as seen from the network (for the options dialog)."""
+    try:
+        adapters = await network.async_get_adapters(hass)
+    except Exception:  # noqa: BLE001
+        adapters = []
+    host = next(
+        (adapter["ipv4"][0]["address"] for adapter in adapters if adapter["default"] and adapter["ipv4"]),
+        "HOME_ASSISTANT_IP",
+    )
+    return f"rtsp://{host}:{port}/cam"
+
+
 class HDLiveCamCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Status of one camera."""
 
