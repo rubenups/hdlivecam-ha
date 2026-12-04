@@ -117,7 +117,7 @@ cameras:
       enabled: true
 ```
 
-- Antes de Frigate 0.16 las máscaras son una lista: `mask: [0,0,0.28,0,0.28,0.11,0,0.11]`.
+- Antes de Frigate 0.18 la máscara son sólo sus coordenadas: `mask: 0,0,0.28,0,0.28,0.11,0,0.11`.
 - La máscara importa: la hora pintada cambia cada segundo y Frigate la tomaría como movimiento.
 - Si Frigate va justo de CPU, elige el substream en las opciones de la integración.
 - El go2rtc de Frigate tiene el directo abierto siempre, así que la cámara está siempre mandando

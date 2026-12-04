@@ -117,7 +117,7 @@ cameras:
       enabled: true
 ```
 
-- Before Frigate 0.16 masks are a plain list: `mask: [0,0,0.28,0,0.28,0.11,0,0.11]`.
+- Before Frigate 0.18 a mask is just its coordinates: `mask: 0,0,0.28,0,0.28,0.11,0,0.11`.
 - The mask matters: the time drawn on the image changes every second and Frigate would take it as motion.
 - If Frigate's CPU is short, choose the substream in the options of the integration.
 - Frigate's go2rtc keeps the stream open all the time, so the camera is always streaming to Home
