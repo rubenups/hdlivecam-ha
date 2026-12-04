@@ -1,0 +1,228 @@
+{
+  "config": {
+    "flow_title": "HDlivecam {host}",
+    "step": {
+      "user": {
+        "title": "Cámaras encontradas en tu red",
+        "description": "Elige la cámara que quieres añadir.",
+        "data": {
+          "camera": "Cámara"
+        }
+      },
+      "manual": {
+        "title": "Dirección de la cámara",
+        "description": "No ha contestado ninguna cámara en tu red. Escribe la IP de la cámara (tiene que estar en la misma red que Home Assistant).",
+        "data": {
+          "host": "Dirección IP"
+        }
+      },
+      "credentials": {
+        "title": "Código de propietario de la cámara",
+        "description": "Cámara {did} en {host}.\n\nLa cámara sólo habla con su dueño: escribe el código de propietario que le manda tu app HDlivecam (16 caracteres). En el README se explica cómo sacarlo una vez con una captura desde el móvil.",
+        "data": {
+          "token": "Código de propietario",
+          "srcid": "Id de usuario",
+          "srcid2": "Id corto de usuario"
+        },
+        "data_description": {
+          "token": "16 caracteres (letras y números), de la captura.",
+          "srcid": "Déjalo vacío si es igual que el código de propietario (lo normal).",
+          "srcid2": "Normalmente jud."
+        }
+      },
+      "reauth_confirm": {
+        "title": "La cámara ya no acepta el código",
+        "description": "La cámara de {host} ha rechazado la sesión varias veces seguidas. Si la volviste a emparejar con la app, el código ha cambiado: escribe el nuevo.",
+        "data": {
+          "token": "Código de propietario",
+          "srcid": "Id de usuario",
+          "srcid2": "Id corto de usuario"
+        },
+        "data_description": {
+          "token": "16 caracteres (letras y números), de la captura.",
+          "srcid": "Déjalo vacío si es igual que el código de propietario (lo normal).",
+          "srcid2": "Normalmente jud."
+        }
+      },
+      "reconfigure": {
+        "title": "Dirección de la cámara",
+        "description": "Nueva IP de la cámara.",
+        "data": {
+          "host": "Dirección IP"
+        }
+      }
+    },
+    "error": {
+      "bad_code": "El código tiene que tener 16 caracteres (letras y números).",
+      "invalid_auth": "La cámara no ha aceptado el código. Revísalo; si está bien, puede que la cámara esté ocupada con otras sesiones: prueba otra vez dentro de un minuto.",
+      "not_found": "En esa dirección no contesta ninguna cámara de este tipo.",
+      "cannot_connect": "La cámara ha contestado pero la conexión ha fallado. Prueba otra vez.",
+      "other_camera": "En esa dirección contesta otra cámara."
+    },
+    "abort": {
+      "already_configured": "Esta cámara ya está añadida.",
+      "not_hdlivecam": "Ese aparato no es una cámara HDlivecam.",
+      "reauth_successful": "Código actualizado.",
+      "reconfigure_successful": "Dirección actualizada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opciones de HDlivecam",
+        "description": "El servidor RTSP da el directo a Frigate, go2rtc, VLC... en rtsp://<IP de Home Assistant>:<puerto>/cam. A la cámara sólo se le pide vídeo mientras alguien lo está viendo.",
+        "data": {
+          "scan_minutes": "Leer la cámara cada",
+          "rtsp_enabled": "Servidor RTSP",
+          "rtsp_port": "Puerto RTSP",
+          "rtsp_username": "Usuario RTSP",
+          "rtsp_password": "Contraseña RTSP",
+          "live_stream": "Calidad del directo"
+        },
+        "data_description": {
+          "rtsp_username": "Opcional. Vacío = sin contraseña (sólo en una red de confianza).",
+          "live_stream": "El substream gasta mucho menos Wi-Fi y CPU."
+        }
+      }
+    },
+    "error": {
+      "password_required": "Pon una contraseña para ese usuario."
+    }
+  },
+  "selector": {
+    "camera": {
+      "options": {
+        "manual": "Otra cámara (escribir su IP)"
+      }
+    },
+    "live_stream": {
+      "options": {
+        "main": "Principal (1920×1080)",
+        "sub": "Substream (640×360)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "plugged": {
+        "name": "Enchufada"
+      },
+      "recording": {
+        "name": "Grabando en SD"
+      },
+      "clock_wrong": {
+        "name": "Reloj desfasado"
+      }
+    },
+    "button": {
+      "set_time": {
+        "name": "Poner en hora"
+      }
+    },
+    "camera": {
+      "live": {
+        "name": "Directo"
+      }
+    },
+    "select": {
+      "sd_quality": {
+        "name": "SD calidad",
+        "state": {
+          "hd": "HD (1920×1080)",
+          "vga": "VGA (640×360)"
+        }
+      }
+    },
+    "sensor": {
+      "battery": {
+        "name": "Batería"
+      },
+      "sd_free": {
+        "name": "SD libre"
+      },
+      "sd_used": {
+        "name": "SD ocupada"
+      },
+      "sd_total": {
+        "name": "SD capacidad"
+      },
+      "sd_minutes_without_recording": {
+        "name": "SD minutos sin grabar"
+      },
+      "sd_last_recording": {
+        "name": "SD última grabación"
+      },
+      "sd_oldest_recording": {
+        "name": "SD grabación más antigua"
+      },
+      "sd_days": {
+        "name": "SD días grabados",
+        "unit_of_measurement": "días"
+      },
+      "wifi_signal": {
+        "name": "Señal Wi-Fi"
+      },
+      "wifi_ssid": {
+        "name": "Red Wi-Fi"
+      },
+      "ip": {
+        "name": "IP"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "camera_time": {
+        "name": "Hora de la cámara"
+      },
+      "clock_offset": {
+        "name": "Desfase del reloj"
+      }
+    },
+    "switch": {
+      "audio": {
+        "name": "Audio del directo"
+      },
+      "display": {
+        "name": "Mostrar número en la imagen"
+      }
+    },
+    "text": {
+      "display_text": {
+        "name": "Número en la imagen"
+      }
+    }
+  },
+  "exceptions": {
+    "not_found": {
+      "message": "La cámara no contesta en {host}."
+    },
+    "no_answer": {
+      "message": "La cámara no ha contestado: {error}"
+    },
+    "busy": {
+      "message": "La cámara no ha aceptado la sesión (¿ocupada con otras sesiones?)."
+    },
+    "auth_failed": {
+      "message": "La cámara sigue rechazando el código de propietario."
+    },
+    "command_failed": {
+      "message": "La cámara no lo ha hecho: {error}"
+    },
+    "quality_not_changed": {
+      "message": "La cámara no ha cambiado la calidad de la SD."
+    },
+    "bad_display_text": {
+      "message": "Sólo se puede mostrar HH:MM: horas de 00 a 23 y minutos de 00 a 59 (por ejemplo 21:30). La cámara no sabe pintar letras."
+    }
+  },
+  "issues": {
+    "display_active": {
+      "title": "{name} muestra un número en vez de la hora",
+      "description": "{name} está mostrando el número de «Número en la imagen» donde pinta la hora. La cámara sólo deja cambiar su reloj, así que mientras esté encendido su reloj va mal, y también la hora que se graba en los vídeos de su tarjeta SD. Frigate y Home Assistant usan su propia hora.\n\nApaga «Mostrar número en la imagen» para devolverle la hora real."
+    },
+    "rtsp_port_busy": {
+      "title": "{name}: el puerto RTSP {port} está ocupado",
+      "description": "Otro programa usa el puerto {port}, así que {name} no tiene directo. Elige otro puerto en las opciones de la integración."
+    }
+  }
+}

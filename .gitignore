@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+# captures hold your camera's owner code: never commit them
+*.pcap
+*.pcapng
+*.env

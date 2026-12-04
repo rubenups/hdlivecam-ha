@@ -1,0 +1,87 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "recording": {
+        "default": "mdi:record-rec"
+      },
+      "clock_wrong": {
+        "default": "mdi:clock-check-outline",
+        "state": {
+          "on": "mdi:clock-alert-outline"
+        }
+      }
+    },
+    "button": {
+      "set_time": {
+        "default": "mdi:clock-edit-outline"
+      }
+    },
+    "camera": {
+      "live": {
+        "default": "mdi:cctv"
+      }
+    },
+    "select": {
+      "sd_quality": {
+        "default": "mdi:high-definition"
+      }
+    },
+    "sensor": {
+      "sd_free": {
+        "default": "mdi:micro-sd"
+      },
+      "sd_used": {
+        "default": "mdi:micro-sd"
+      },
+      "sd_total": {
+        "default": "mdi:micro-sd"
+      },
+      "sd_minutes_without_recording": {
+        "default": "mdi:record-rec"
+      },
+      "sd_last_recording": {
+        "default": "mdi:record-rec"
+      },
+      "sd_oldest_recording": {
+        "default": "mdi:calendar-start"
+      },
+      "sd_days": {
+        "default": "mdi:calendar-range"
+      },
+      "wifi_signal": {
+        "default": "mdi:wifi"
+      },
+      "wifi_ssid": {
+        "default": "mdi:wifi"
+      },
+      "ip": {
+        "default": "mdi:ip-network"
+      },
+      "firmware": {
+        "default": "mdi:chip"
+      },
+      "camera_time": {
+        "default": "mdi:clock-outline"
+      },
+      "clock_offset": {
+        "default": "mdi:clock-alert-outline"
+      }
+    },
+    "switch": {
+      "audio": {
+        "default": "mdi:microphone",
+        "state": {
+          "off": "mdi:microphone-off"
+        }
+      },
+      "display": {
+        "default": "mdi:numeric"
+      }
+    },
+    "text": {
+      "display_text": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}
