@@ -38,6 +38,16 @@ While it is on, the camera clock is wrong, and so is the time stamped on the rec
 card (Frigate and Home Assistant keep their own time). Home Assistant shows a warning in
 *Settings → Repairs*. Turning it off puts the real time back.
 
+## Camera on your Wi-Fi
+
+The camera has to be on your Wi-Fi (2.4 GHz) first. Use the HDlivecam app, or
+[HDlivecam Wi-Fi](https://github.com/rubenups/hdlivecam-provision): a small Android app that does it
+100 % locally, without the manufacturer's app or any account — handy after a reset or a Wi-Fi change.
+
+If your router blocks the camera's Internet access, unblock it while you set up the Wi-Fi: a freshly
+reset camera needs to reach the Internet once to settle on your network. Then you can block it again;
+the integration works without Internet.
+
 ## Installation
 
 ### HACS
@@ -136,7 +146,7 @@ camera are refused by the code (`hemeng/protocol.py`, `ALLOWED_COMMANDS`).
 - No pan/tilt, no motion events from the camera, no SD playback (yet).
 - The camera accepts only a few sessions at a time. With the app open on the phone and Home
   Assistant streaming, a third client may be refused for a moment.
-- Wi-Fi setup is not done here: put the camera on your Wi-Fi with the app first.
+- Wi-Fi setup is not done here: see [Camera on your Wi-Fi](#camera-on-your-wi-fi).
 
 ## Disclaimer
 

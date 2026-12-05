@@ -38,6 +38,16 @@ Mientras está encendido, el reloj de la cámara va mal, y también la hora que 
 de su tarjeta SD (Frigate y Home Assistant usan su propia hora). Home Assistant avisa en
 *Ajustes → Reparaciones*. Al apagarlo se le devuelve la hora real.
 
+## La cámara en tu Wi-Fi
+
+Antes, la cámara tiene que estar en tu Wi-Fi (2,4 GHz). Usa la app HDlivecam o
+[HDlivecam Wi-Fi](https://github.com/rubenups/hdlivecam-provision): una pequeña app Android que lo hace
+100 % en local, sin la app del fabricante ni ninguna cuenta; útil tras un reset o un cambio de Wi-Fi.
+
+Si tu router le bloquea Internet a la cámara, desbloquéala mientras le configuras la Wi-Fi: una cámara
+recién reseteada necesita salir una vez a Internet para quedarse en tu red. Después puedes volver a
+bloqueársela; la integración funciona sin Internet.
+
 ## Instalación
 
 ### HACS
@@ -136,7 +146,7 @@ reinician la cámara las rechaza el propio código (`hemeng/protocol.py`, `ALLOW
 - Sin movimiento (PTZ), sin eventos de movimiento de la cámara, sin ver lo grabado en la SD (de momento).
 - La cámara acepta pocas sesiones a la vez. Con la app abierta en el móvil y Home Assistant con el
   directo, un tercer cliente puede quedarse fuera un momento.
-- El Wi-Fi no se configura aquí: pon antes la cámara en tu Wi-Fi con la app.
+- El Wi-Fi no se configura aquí: mira [La cámara en tu Wi-Fi](#la-cámara-en-tu-wi-fi).
 
 ## Aviso
 
