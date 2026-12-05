@@ -62,9 +62,13 @@ Home Assistant y reinicia.
 
 ## El código de propietario
 
-La cámara sólo acepta sesiones de su dueño: la app le manda un código corto (16 caracteres) cada
-vez que se conecta. No caduca (sólo cambia si vuelves a emparejar la cámara) y viaja sin cifrar por
-tu red local, así que se puede sacar una vez de una captura del móvil:
+**Normalmente no hace falta.** Sin Internet, la cámara acepta sola la integración, así que la
+configuración termina sin pedir nada. Sólo necesitas el código de propietario si tu cámara todavía
+tiene Internet, porque entonces comprueba al dueño contra la nube del fabricante.
+
+La app le manda a la cámara un código corto (16 caracteres) cada vez que se conecta. No caduca (sólo
+cambia si vuelves a emparejar la cámara) y viaja sin cifrar por tu red local, así que se puede sacar
+una vez de una captura del móvil:
 
 1. En el Android con la app HDlivecam, instala
    [PCAPdroid](https://play.google.com/store/apps/details?id=com.emanuelef.remote_capture) (sin root).
@@ -84,7 +88,8 @@ No compartas el código: con él, cualquiera en tu red puede ver la cámara.
 ## Configuración
 
 *Ajustes → Dispositivos y servicios*: la cámara sale como descubierta (o *Añadir integración →
-HDlivecam*, que busca en tu red). Elígela y escribe el código de propietario.
+HDlivecam*, que busca en tu red). Elígela: sin Internet, se conecta sola. Sólo una cámara que
+todavía tiene Internet pide el código de propietario (más abajo).
 
 Opciones (*Configurar*): cada cuánto se lee la cámara (5 minutos), el servidor RTSP (sí/no,
 puerto, usuario y contraseña) y la calidad del directo (principal 1920×1080 o substream 640×360).

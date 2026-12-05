@@ -18,7 +18,7 @@
       },
       "credentials": {
         "title": "Código de propietario de la cámara",
-        "description": "Cámara {did} en {host}.\n\nLa cámara sólo habla con su dueño: escribe el código de propietario que le manda tu app HDlivecam (16 caracteres). En el README se explica cómo sacarlo una vez con una captura desde el móvil.",
+        "description": "Cámara {did} en {host}.\n\nNormalmente la cámara se conecta sola. Sólo pide el código de propietario si todavía tiene Internet (entonces comprueba al dueño contra la nube): escribe el código de 16 caracteres que le manda tu app HDlivecam. En el README se explica cómo sacarlo una vez con una captura desde el móvil.",
         "data": {
           "token": "Código de propietario",
           "srcid": "Id de usuario",

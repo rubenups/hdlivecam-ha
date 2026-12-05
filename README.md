@@ -62,9 +62,13 @@ configuration and restart.
 
 ## The owner code
 
-The camera only accepts sessions from its owner: the app sends it a short code (16 characters)
-each time it connects. The code does not expire (only if you pair the camera again), and it travels
-in clear on your local network, so you can get it once from a capture of your phone:
+**You usually don't need this.** With no Internet, the camera accepts the integration on its own,
+so setup finishes without asking for anything. You only need the owner code if your camera still has
+Internet access, because then it checks the owner against the manufacturer's cloud.
+
+The app sends the camera a short code (16 characters) each time it connects. The code does not
+expire (only if you pair the camera again), and it travels in clear on your local network, so you
+can get it once from a capture of your phone:
 
 1. On the Android phone with the HDlivecam app, install
    [PCAPdroid](https://play.google.com/store/apps/details?id=com.emanuelef.remote_capture) (no root needed).
@@ -84,7 +88,8 @@ Keep the code private: with it, anyone on your network can watch the camera.
 ## Set up
 
 *Settings → Devices & services*: the camera appears as discovered (or *Add integration →
-HDlivecam*, which searches your network). Choose it and type the owner code.
+HDlivecam*, which searches your network). Choose it — with no Internet it connects on its own. Only
+a camera that still has Internet asks for the owner code (see below).
 
 Options (*Configure*): how often the camera is read (5 minutes), the RTSP server (on/off, port,
 user and password), and the live stream (main 1920×1080 or substream 640×360).

@@ -18,7 +18,7 @@
       },
       "credentials": {
         "title": "Owner code of the camera",
-        "description": "Camera {did} at {host}.\n\nThe camera only talks to its owner: type the owner code your HDlivecam app sends to it (16 characters). The README explains how to get it once with a capture from your phone.",
+        "description": "Camera {did} at {host}.\n\nThe camera usually connects on its own. It only asks for the owner code when it still has Internet (then it checks the owner against the cloud): type the 16-character code your HDlivecam app sends to it. The README explains how to get it once with a capture from your phone.",
         "data": {
           "token": "Owner code",
           "srcid": "User id",

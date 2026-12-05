@@ -38,13 +38,17 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 
 class FakeSession:
     fail = None
+    reject_token = None  # una cámara que valida contra la nube rechaza la credencial de relleno
 
     def __init__(self, host, credentials, **kwargs):
         self.host = host
+        self.credentials = credentials
 
     def open(self):
         if FakeSession.fail:
             raise FakeSession.fail
+        if FakeSession.reject_token is not None and self.credentials.token == FakeSession.reject_token:
+            raise AuthError("rechazada")
         return ANNOUNCE
 
     def config(self, cfgtype, timeout=6.0):
@@ -107,6 +111,7 @@ class FakeRtsp:
 @pytest.fixture
 def fakes():
     FakeSession.fail = None
+    FakeSession.reject_token = None
     with (
         patch("custom_components.hdlivecam.config_flow.sweep", return_value=[ANNOUNCE]),
         patch("custom_components.hdlivecam.config_flow.probe", return_value=ANNOUNCE),
@@ -118,11 +123,10 @@ def fakes():
 
 
 async def _add(hass: HomeAssistant):
+    # Sin Internet la cámara acepta la credencial de relleno: al elegirla, conecta sola.
     result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
     assert result["type"] is FlowResultType.FORM and result["step_id"] == "user"
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {"camera": ANNOUNCE.did})
-    assert result["step_id"] == "credentials"
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_TOKEN: "0123456789abcdef"})
     await hass.async_block_till_done()
     return result
 
@@ -193,13 +197,27 @@ async def test_bad_code(hass: HomeAssistant, fakes) -> None:
     assert result["errors"] == {"base": "bad_code"}
 
 
+async def test_owner_code_fallback(hass: HomeAssistant, fakes) -> None:
+    # Una cámara que aún valida contra la nube rechaza la de relleno: pide el código.
+    FakeSession.reject_token = "hdlivecam"
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"camera": ANNOUNCE.did})
+    assert result["type"] is FlowResultType.FORM and result["step_id"] == "credentials"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_TOKEN: "0123456789abcdef"})
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_TOKEN] == "0123456789abcdef"
+
+
 async def test_dhcp(hass: HomeAssistant, fakes) -> None:
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
         context={"source": config_entries.SOURCE_DHCP},
         data=DhcpServiceInfo(ip="192.168.1.50", hostname="cam", macaddress="c8fe0f000001"),
     )
-    assert result["type"] is FlowResultType.FORM and result["step_id"] == "credentials"
+    # Descubierta y conectada sola con la credencial de relleno (sin pedir el código).
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
     with patch("custom_components.hdlivecam.config_flow.probe", return_value=None):
         result = await hass.config_entries.flow.async_init(
             DOMAIN,

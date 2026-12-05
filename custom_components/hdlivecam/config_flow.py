@@ -49,6 +49,11 @@ from .hemeng.protocol import CFG_DEVICE
 _LOGGER = logging.getLogger(__name__)
 
 MANUAL = "manual"
+# Credencial de relleno: sin Internet, estas cámaras aceptan cualquier credencial de
+# propietario no vacía (la comprobación de verdad la hace la nube del fabricante). Así
+# que el flujo la prueba sola y sólo pide el código si la cámara la rechaza (una cámara
+# que todavía tiene Internet). Es la misma que usa la app «HDlivecam Wi-Fi».
+AUTO_TOKEN = "hdlivecam"
 PRINTABLE = set(string.printable) - set("\r\n\t\x0b\x0c")
 
 
@@ -125,6 +130,40 @@ class HDLiveCamConfigFlow(ConfigFlow, domain=DOMAIN):
         self._host = announce.host
         self._did = announce.did
 
+    async def _async_autoconnect(self) -> ConfigFlowResult | None:
+        """Prueba la credencial de relleno; si entra, se salta la pantalla del código."""
+        credentials, _ = await self._async_check(self._host, {CONF_TOKEN: AUTO_TOKEN})
+        if credentials is None:
+            return None
+        return self._async_create(credentials)
+
+    def _async_create(self, credentials: Credentials) -> ConfigFlowResult:
+        """Crea la entrada con unas credenciales que ya funcionan."""
+        existing = self._async_current_entries(include_ignore=False)
+        title = "HDlivecam" if not existing else f"HDlivecam {self._did[-4:]}"
+        used_ports = {e.options.get(CONF_RTSP_PORT, DEFAULT_RTSP_PORT) for e in existing}
+        port = DEFAULT_RTSP_PORT
+        while port in used_ports:
+            port += 1
+        return self.async_create_entry(
+            title=title,
+            data={
+                CONF_HOST: self._host,
+                CONF_DID: self._did,
+                CONF_TOKEN: credentials.token,
+                CONF_SRCID: credentials.srcid,
+                CONF_SRCID2: credentials.srcid2,
+            },
+            options={
+                CONF_SCAN_MINUTES: DEFAULT_SCAN_MINUTES,
+                CONF_RTSP_ENABLED: True,
+                CONF_RTSP_PORT: port,
+                CONF_RTSP_USERNAME: "",
+                CONF_RTSP_PASSWORD: "",
+                CONF_LIVE_STREAM: "main",
+            },
+        )
+
     # --------------------------------------------------------------- steps
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Search the local network first."""
@@ -133,7 +172,8 @@ class HDLiveCamConfigFlow(ConfigFlow, domain=DOMAIN):
             if choice == MANUAL or choice not in self._found:
                 return await self.async_step_manual()
             await self._async_use(self._found[choice])
-            return await self.async_step_credentials()
+            result = await self._async_autoconnect()
+            return result if result is not None else await self.async_step_credentials()
 
         networks = await async_local_networks(self.hass)
         found = await self.hass.async_add_executor_job(sweep, networks)
@@ -163,7 +203,8 @@ class HDLiveCamConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = "not_found"
             else:
                 await self._async_use(announce)
-                return await self.async_step_credentials()
+                result = await self._async_autoconnect()
+                return result if result is not None else await self.async_step_credentials()
         return self.async_show_form(
             step_id="manual",
             data_schema=vol.Schema({vol.Required(CONF_HOST, default=self._host or ""): str}),
@@ -177,37 +218,15 @@ class HDLiveCamConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="not_hdlivecam")
         await self._async_use(announce)
         self.context["title_placeholders"] = {"host": announce.host}
-        return await self.async_step_credentials()
+        result = await self._async_autoconnect()
+        return result if result is not None else await self.async_step_credentials()
 
     async def async_step_credentials(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
             credentials, errors = await self._async_check(self._host, user_input)
             if credentials is not None:
-                existing = self._async_current_entries(include_ignore=False)
-                title = "HDlivecam" if not existing else f"HDlivecam {self._did[-4:]}"
-                used_ports = {e.options.get(CONF_RTSP_PORT, DEFAULT_RTSP_PORT) for e in existing}
-                port = DEFAULT_RTSP_PORT
-                while port in used_ports:
-                    port += 1
-                return self.async_create_entry(
-                    title=title,
-                    data={
-                        CONF_HOST: self._host,
-                        CONF_DID: self._did,
-                        CONF_TOKEN: credentials.token,
-                        CONF_SRCID: credentials.srcid,
-                        CONF_SRCID2: credentials.srcid2,
-                    },
-                    options={
-                        CONF_SCAN_MINUTES: DEFAULT_SCAN_MINUTES,
-                        CONF_RTSP_ENABLED: True,
-                        CONF_RTSP_PORT: port,
-                        CONF_RTSP_USERNAME: "",
-                        CONF_RTSP_PASSWORD: "",
-                        CONF_LIVE_STREAM: "main",
-                    },
-                )
+                return self._async_create(credentials)
         return self.async_show_form(
             step_id="credentials",
             data_schema=CREDENTIALS_SCHEMA,
